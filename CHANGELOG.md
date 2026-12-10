@@ -2,6 +2,19 @@
 
 All notable changes to the Golfer application will be documented in this file.
 
+## [1.0.2+3] - 2026-12-10
+
+### Added
+- **Sprint 9: Stableford Quota Tournament Flight Engine**:
+  - Domain scoring engine (`StablefordQuotaUseCase`) computing per-player 18-hole point targets using the `36 - Handicap Index` or `36 - Course Handicap` formula.
+  - Configurable scoring scales: Standard Stableford (Bogey 1, Par 2, Birdie 3, Eagle 4, Albatross 5) and Chicago Bonus (Birdie 4, Eagle 8, Albatross 12).
+  - Real-time mid-round +/- quota pace indicator comparing cumulative points earned against expected pace thru any cut-off hole (`1..18`), overall quota deficit, points remaining needed, and pairwise zero-sum settlement purse.
+  - Interactive `QuotaCockpitCard`, `QuotaLeaderboardCard`, `QuotaHoleMatrix` with inline per-hole stroke adjustments, `QuotaRulesModal`, and offline-first SQLite `stableford_quota_logs` snapshot history (`QuotaHistoryModal`).
+  - Integrated into `ServiceLocator`, `ScorecardView`, and `SettingsView` with full Dark/Light theme parity and 800x360dp landscape safety.
+  - Added automated unit and widget tests (`test/unit/stableford_quota_test.dart`, `test/widget/stableford_quota_view_test.dart`).
+- **Database Stability**:
+  - Added single-flight database open mutex in `DatabaseHelper` to prevent concurrent `openDatabase` initialization contention.
+
 ## [1.0.1+2] - 2026-11-18
 
 ### Added

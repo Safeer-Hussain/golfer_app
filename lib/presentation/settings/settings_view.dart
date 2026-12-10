@@ -9,6 +9,7 @@ import '../green_reading/green_reading_view.dart';
 import '../handicap_differential/handicap_differential_view.dart';
 import '../shell/recruiter_debug_drawer.dart';
 import '../skins_pot/skins_pot_view.dart';
+import '../stableford_quota/stableford_quota_view.dart';
 import '../swing_tempo/swing_tempo_view.dart';
 import '../wind_compass/wind_compass_view.dart';
 import '../wolf_game/wolf_game_view.dart';
@@ -373,6 +374,39 @@ class SettingsView extends StatelessWidget {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => const WindCompassView(),
+                          ),
+                        );
+                      },
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: Icon(
+                        Icons.analytics_rounded,
+                        color: colorScheme.primary,
+                      ),
+                      title: Text(
+                        'Stableford Quota Flight Engine',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '36-minus-handicap target quota, real-time +/- pace & zero-sum purse',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 14,
+                      ),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const StablefordQuotaView(),
                           ),
                         );
                       },

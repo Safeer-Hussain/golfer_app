@@ -5,6 +5,7 @@ import '../club_gapping/club_gapping_view.dart';
 import '../green_reading/green_reading_view.dart';
 import '../handicap_differential/handicap_differential_view.dart';
 import '../skins_pot/skins_pot_view.dart';
+import '../stableford_quota/stableford_quota_view.dart';
 import '../swing_tempo/swing_tempo_view.dart';
 import '../wind_compass/wind_compass_view.dart';
 import '../wolf_game/wolf_game_view.dart';
@@ -83,6 +84,12 @@ class _ScorecardViewState extends State<ScorecardView> {
   void _openWindCompass(BuildContext context) {
     Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const WindCompassView()));
+  }
+
+  void _openStablefordQuota(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const StablefordQuotaView()),
+    );
   }
 
   Widget _buildCockpitPane(
@@ -364,6 +371,15 @@ class _ScorecardViewState extends State<ScorecardView> {
                               ),
                               tooltip: 'Wind Vector Compass HUD',
                               onPressed: () => _openWindCompass(context),
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.analytics_rounded,
+                                size: 20,
+                                color: colorScheme.tertiary,
+                              ),
+                              tooltip: 'Stableford Quota Engine',
+                              onPressed: () => _openStablefordQuota(context),
                             ),
                             IconButton(
                               icon: Icon(

@@ -34,9 +34,9 @@ This backlog defines 25 granular daily engineering sprints for autonomous progre
   - Real-time compass rose resolving current hole heading against live atmospheric wind degrees, displaying headwind, tailwind, and lateral crosswind knots.
   - Tests: `test/unit/wind_compass_test.dart`, `test/widget/wind_compass_view_test.dart`.
 
-- [ ] **Sprint 9: Stableford Quota Tournament Flight Engine**
+- [x] **Sprint 9: Stableford Quota Tournament Flight Engine**
   - Point quota game mode (36 minus player handicap index) with real-time +/- quota deficit indicators during round.
-  - Tests: `test/unit/stableford_quota_test.dart`.
+  - Tests: `test/unit/stableford_quota_test.dart`, `test/widget/stableford_quota_view_test.dart`.
 
 - [ ] **Sprint 10: Laser Rangefinder Target Pin Magnifier View**
   - 2x/4x digital crosshair zoom viewport with high-precision pin seeker reticle and vibration confirmation.

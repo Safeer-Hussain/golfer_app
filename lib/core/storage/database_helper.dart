@@ -11,17 +11,23 @@ import '../../data/models/social_post_model.dart';
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
   static Database? _database;
+  static Future<Database>? _openingFuture;
   static bool _isWindTableEnsured = false;
+  static bool _isQuotaTableEnsured = false;
 
   DatabaseHelper._init();
 
   Future<Database> get database async {
     if (_database != null && _database!.isOpen) return _database!;
-    _database = await _initDB(AppConstants.dbName);
+    _openingFuture ??= _initDB(AppConstants.dbName).whenComplete(() {
+      _openingFuture = null;
+    });
+    _database = await _openingFuture!;
     return _database!;
   }
 
   Future<void> close() async {
+    _openingFuture = null;
     if (_database != null) {
       if (_database!.isOpen) {
         await _database!.close();
@@ -31,7 +37,9 @@ class DatabaseHelper {
   }
 
   static Future<void> resetForTesting() async {
+    _openingFuture = null;
     _isWindTableEnsured = false;
+    _isQuotaTableEnsured = false;
     if (_database != null) {
       if (_database!.isOpen) {
         await _database!.close();
@@ -55,6 +63,7 @@ class DatabaseHelper {
       onCreate: _createDB,
       onOpen: (db) async {
         await _ensureWindCompassTable(db);
+        await _ensureStablefordQuotaTable(db);
       },
     );
   }
@@ -119,6 +128,7 @@ class DatabaseHelper {
     ''');
 
     await _ensureWindCompassTable(db);
+    await _ensureStablefordQuotaTable(db);
 
     // Seed initial clubs
     final batch = db.batch();
@@ -382,5 +392,48 @@ class DatabaseHelper {
   Future<int> clearWindLogs() async {
     final db = await database;
     return await db.delete('wind_compass_logs');
+  }
+
+  // Stableford Quota Tournament Logs
+  Future<void> _ensureStablefordQuotaTable(Database db) async {
+    if (_isQuotaTableEnsured) return;
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS stableford_quota_logs (
+        id TEXT PRIMARY KEY,
+        timestamp TEXT,
+        course_name TEXT,
+        point_scale TEXT,
+        leader_name TEXT,
+        leader_points INTEGER,
+        leader_quota INTEGER,
+        leader_pace_delta REAL,
+        holes_completed INTEGER,
+        summary_text TEXT
+      )
+    ''');
+    _isQuotaTableEnsured = true;
+  }
+
+  Future<int> insertQuotaLog(Map<String, dynamic> data) async {
+    final db = await database;
+    return await db.insert(
+      'stableford_quota_logs',
+      data,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> getQuotaLogs() async {
+    final db = await database;
+    return await db.query(
+      'stableford_quota_logs',
+      orderBy: 'timestamp DESC',
+      limit: 30,
+    );
+  }
+
+  Future<int> clearQuotaLogs() async {
+    final db = await database;
+    return await db.delete('stableford_quota_logs');
   }
 }

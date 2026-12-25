@@ -7,6 +7,7 @@ import '../../core/utils/app_feedback.dart';
 import '../club_gapping/club_gapping_view.dart';
 import '../green_reading/green_reading_view.dart';
 import '../handicap_differential/handicap_differential_view.dart';
+import '../pin_magnifier/pin_magnifier_view.dart';
 import '../shell/recruiter_debug_drawer.dart';
 import '../skins_pot/skins_pot_view.dart';
 import '../stableford_quota/stableford_quota_view.dart';
@@ -407,6 +408,39 @@ class SettingsView extends StatelessWidget {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => const StablefordQuotaView(),
+                          ),
+                        );
+                      },
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: Icon(
+                        Icons.zoom_in_rounded,
+                        color: colorScheme.secondary,
+                      ),
+                      title: Text(
+                        'Target Pin Magnifier (2x / 4x)',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Digital crosshair zoom viewport, pin seeker reticle & haptic lock',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 14,
+                      ),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const PinMagnifierView(),
                           ),
                         );
                       },

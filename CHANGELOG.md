@@ -2,6 +2,17 @@
 
 All notable changes to the Golfer application will be documented in this file.
 
+## [1.0.3+4] - 2026-12-25
+
+### Added
+- **Sprint 10: Laser Rangefinder Target Pin Magnifier View**:
+  - Domain optical engine (`PinMagnifierUseCase`) providing `1x` / `2x` / `4x` digital crosshair zoom scaling, geographic coordinate offset round-tripping, 16-point compass bearing calculation, raw vs slope/wind-adjusted "plays-like" yardage, tournament legal slope toggle, pin seeker acquisition state machine (`scanning`, `acquiring`, `locked`), confidence percentage, and bag-aware club recommendation.
+  - Interactive `MagnifierViewport` custom painter displaying zoomed green contours, approach apron, greenside bunkers, front/center/back pin markers, optical lens framing, and switchable reticles (`Crosshair`, `Pin Seeker`, `Brackets`) with pan/drag and double-tap lock gestures.
+  - `PinTelemetryPanel`, `PinControlsBar` (zoom `SegmentedButton`, reticle chips, zoom-scaled micro-nudge D-pad, slope & haptic lock toggles), and offline-first SQLite `pin_sighting_logs` history (`PinHistoryModal`).
+  - Non-blocking `HapticFeedback` double-pulse vibration confirmation on pin lock with injectable callback for deterministic unit tests.
+  - Integrated into `ServiceLocator`, `RangefinderView` (portrait overlay launch badge and landscape side panel button), `ScorecardView`, and `SettingsView` with full Dark/Light mode parity and 800x360dp landscape safety.
+  - Added automated unit and widget tests (`test/unit/pin_magnifier_test.dart`, `test/widget/pin_magnifier_view_test.dart`).
+
 ## [1.0.2+3] - 2026-12-10
 
 ### Added

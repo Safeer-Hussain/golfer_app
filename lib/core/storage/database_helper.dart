@@ -14,6 +14,7 @@ class DatabaseHelper {
   static Future<Database>? _openingFuture;
   static bool _isWindTableEnsured = false;
   static bool _isQuotaTableEnsured = false;
+  static bool _isPinSightingTableEnsured = false;
 
   DatabaseHelper._init();
 
@@ -40,6 +41,7 @@ class DatabaseHelper {
     _openingFuture = null;
     _isWindTableEnsured = false;
     _isQuotaTableEnsured = false;
+    _isPinSightingTableEnsured = false;
     if (_database != null) {
       if (_database!.isOpen) {
         await _database!.close();
@@ -64,6 +66,7 @@ class DatabaseHelper {
       onOpen: (db) async {
         await _ensureWindCompassTable(db);
         await _ensureStablefordQuotaTable(db);
+        await _ensurePinSightingTable(db);
       },
     );
   }
@@ -129,6 +132,7 @@ class DatabaseHelper {
 
     await _ensureWindCompassTable(db);
     await _ensureStablefordQuotaTable(db);
+    await _ensurePinSightingTable(db);
 
     // Seed initial clubs
     final batch = db.batch();
@@ -435,5 +439,52 @@ class DatabaseHelper {
   Future<int> clearQuotaLogs() async {
     final db = await database;
     return await db.delete('stableford_quota_logs');
+  }
+
+  // Laser Rangefinder Pin Sighting Logs
+  Future<void> _ensurePinSightingTable(Database db) async {
+    if (_isPinSightingTableEnsured) return;
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS pin_sighting_logs (
+        id TEXT PRIMARY KEY,
+        timestamp TEXT,
+        hole_number INTEGER,
+        course_name TEXT,
+        zoom_label TEXT,
+        reticle_label TEXT,
+        target_zone_label TEXT,
+        raw_distance_yards INTEGER,
+        plays_like_yards INTEGER,
+        bearing_degrees REAL,
+        compass_direction TEXT,
+        confidence_percent INTEGER,
+        recommended_club TEXT,
+        summary_text TEXT
+      )
+    ''');
+    _isPinSightingTableEnsured = true;
+  }
+
+  Future<int> insertPinSightingLog(Map<String, dynamic> data) async {
+    final db = await database;
+    return await db.insert(
+      'pin_sighting_logs',
+      data,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> getPinSightingLogs() async {
+    final db = await database;
+    return await db.query(
+      'pin_sighting_logs',
+      orderBy: 'timestamp DESC',
+      limit: 30,
+    );
+  }
+
+  Future<int> clearPinSightingLogs() async {
+    final db = await database;
+    return await db.delete('pin_sighting_logs');
   }
 }

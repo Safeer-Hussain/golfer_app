@@ -4,6 +4,7 @@ import '../../core/di/service_locator.dart';
 import '../club_gapping/club_gapping_view.dart';
 import '../green_reading/green_reading_view.dart';
 import '../handicap_differential/handicap_differential_view.dart';
+import '../pin_magnifier/pin_magnifier_view.dart';
 import '../skins_pot/skins_pot_view.dart';
 import '../stableford_quota/stableford_quota_view.dart';
 import '../swing_tempo/swing_tempo_view.dart';
@@ -90,6 +91,12 @@ class _ScorecardViewState extends State<ScorecardView> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const StablefordQuotaView()),
     );
+  }
+
+  void _openPinMagnifier(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const PinMagnifierView()));
   }
 
   Widget _buildCockpitPane(
@@ -380,6 +387,15 @@ class _ScorecardViewState extends State<ScorecardView> {
                               ),
                               tooltip: 'Stableford Quota Engine',
                               onPressed: () => _openStablefordQuota(context),
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.zoom_in_rounded,
+                                size: 20,
+                                color: colorScheme.primary,
+                              ),
+                              tooltip: 'Target Pin Magnifier',
+                              onPressed: () => _openPinMagnifier(context),
                             ),
                             IconButton(
                               icon: Icon(

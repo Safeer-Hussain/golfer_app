@@ -38,9 +38,9 @@ This backlog defines 25 granular daily engineering sprints for autonomous progre
   - Point quota game mode (36 minus player handicap index) with real-time +/- quota deficit indicators during round.
   - Tests: `test/unit/stableford_quota_test.dart`, `test/widget/stableford_quota_view_test.dart`.
 
-- [ ] **Sprint 10: Laser Rangefinder Target Pin Magnifier View**
+- [x] **Sprint 10: Laser Rangefinder Target Pin Magnifier View**
   - 2x/4x digital crosshair zoom viewport with high-precision pin seeker reticle and vibration confirmation.
-  - Tests: `test/unit/pin_magnifier_test.dart`.
+  - Tests: `test/unit/pin_magnifier_test.dart`, `test/widget/pin_magnifier_view_test.dart`.
 
 - [ ] **Sprint 11: Vegas / Monte Carlo Golf Bet Calculator**
   - Team pairing 2v2 multiplier game mode where team scores form 2-digit numbers (e.g., 4 and 5 = 45 vs 5 and 6 = 56).

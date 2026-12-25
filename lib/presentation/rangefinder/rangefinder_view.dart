@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 
 import '../../core/di/service_locator.dart';
 import '../../core/utils/app_feedback.dart';
+import '../pin_magnifier/pin_magnifier_view.dart';
 import '../scorecard/scorecard_controller.dart';
 import 'rangefinder_controller.dart';
 import 'widgets/gps_crosshair_card.dart';
@@ -248,6 +249,55 @@ class _RangefinderViewState extends State<RangefinderView> {
               ),
             ),
           ),
+        // Pin Magnifier Quick Launch
+        Positioned(
+          top: controller.isTrackingShot ? 112 : 54,
+          right: 12,
+          child: Material(
+            color: colorScheme.surfaceContainer.withValues(alpha: 0.94),
+            borderRadius: BorderRadius.circular(10),
+            elevation: 2,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PinMagnifierView(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: colorScheme.primary),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.zoom_in_rounded,
+                      size: 16,
+                      color: colorScheme.primary,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Pin 4x',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
         // Bottom Telemetry HUD
         Positioned(
           bottom: 12,
@@ -357,6 +407,23 @@ class _RangefinderViewState extends State<RangefinderView> {
             style: ElevatedButton.styleFrom(
               backgroundColor: colorScheme.primary,
               foregroundColor: colorScheme.onPrimary,
+              minimumSize: const Size.fromHeight(42),
+            ),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PinMagnifierView(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.zoom_in_rounded, size: 18),
+            label: const Text('Pin Magnifier 2x / 4x'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: colorScheme.primary,
+              side: BorderSide(color: colorScheme.primary),
               minimumSize: const Size.fromHeight(42),
             ),
           ),

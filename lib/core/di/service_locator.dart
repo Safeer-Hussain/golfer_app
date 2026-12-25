@@ -8,6 +8,7 @@ import '../theme/theme_controller.dart';
 import '../../data/repositories/club_bag_repository.dart';
 import '../../data/repositories/clubhouse_repository.dart';
 import '../../data/repositories/flight_repository.dart';
+import '../../data/repositories/pin_magnifier_repository.dart';
 import '../../data/repositories/scorecard_repository.dart';
 import '../../data/repositories/stableford_quota_repository.dart';
 import '../../data/repositories/wind_compass_repository.dart';
@@ -17,6 +18,7 @@ import '../../domain/usecases/club_gapping_usecase.dart';
 import '../../domain/usecases/green_reading_usecase.dart';
 import '../../domain/usecases/handicap_differential_usecase.dart';
 import '../../domain/usecases/nassau_calculator_usecase.dart';
+import '../../domain/usecases/pin_magnifier_usecase.dart';
 import '../../domain/usecases/skins_pot_usecase.dart';
 import '../../domain/usecases/stableford_quota_usecase.dart';
 import '../../domain/usecases/swing_tempo_usecase.dart';
@@ -28,6 +30,7 @@ import '../../presentation/clubhouse_analytics/clubhouse_controller.dart';
 import '../../presentation/flight_setup/flight_setup_controller.dart';
 import '../../presentation/green_reading/green_reading_controller.dart';
 import '../../presentation/handicap_differential/handicap_differential_controller.dart';
+import '../../presentation/pin_magnifier/pin_magnifier_controller.dart';
 import '../../presentation/rangefinder/rangefinder_controller.dart';
 import '../../presentation/scorecard/scorecard_controller.dart';
 import '../../presentation/settings/settings_controller.dart';
@@ -75,6 +78,9 @@ Future<void> setupServiceLocator({SharedPreferences? mockPrefs}) async {
   sl.registerSingleton<StablefordQuotaRepository>(
     StablefordQuotaRepository(sl<DatabaseHelper>()),
   );
+  sl.registerSingleton<PinMagnifierRepository>(
+    PinMagnifierRepository(sl<DatabaseHelper>()),
+  );
 
   // Use Cases
   sl.registerSingleton<CalculateScoreUseCase>(CalculateScoreUseCase());
@@ -90,6 +96,7 @@ Future<void> setupServiceLocator({SharedPreferences? mockPrefs}) async {
   sl.registerSingleton<ClubGappingUseCase>(ClubGappingUseCase());
   sl.registerSingleton<WindCompassUseCase>(WindCompassUseCase());
   sl.registerSingleton<StablefordQuotaUseCase>(StablefordQuotaUseCase());
+  sl.registerSingleton<PinMagnifierUseCase>(PinMagnifierUseCase());
 
   // Controllers
   sl.registerSingleton<ThemeController>(
@@ -178,6 +185,14 @@ Future<void> setupServiceLocator({SharedPreferences? mockPrefs}) async {
       useCase: sl<StablefordQuotaUseCase>(),
       repository: sl<StablefordQuotaRepository>(),
       scorecardController: sl<ScorecardController>(),
+    ),
+  );
+
+  sl.registerSingleton<PinMagnifierController>(
+    PinMagnifierController(
+      useCase: sl<PinMagnifierUseCase>(),
+      repository: sl<PinMagnifierRepository>(),
+      rangefinderController: sl<RangefinderController>(),
     ),
   );
 
